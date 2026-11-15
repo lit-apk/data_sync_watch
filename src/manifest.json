@@ -26,6 +26,9 @@
     },
     {
       "name": "system.device"
+    },
+    {
+      "name": "system.storage"
     }
   ],
   "config": {

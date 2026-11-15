@@ -117,6 +117,7 @@
 import interconnect from "@system.interconnect"
 import prompt from "@system.prompt"
 import router from "@system.router"
+import storage from "@system.storage"
 import { base64ToBytes, decodePayload } from "./codec"
 import { currentTime, toDisplayName } from "./format"
 import { describeApkStatus as describeStatus, describeCode as describeErrorCode, describeDiagnosis as describeDiagnosisStatus, isApkConnected } from "./status"
@@ -167,6 +168,7 @@ export default {
   },
 
   onReady() {
+    this.loadFontSize()
     const info = app.getInfo()
     this.imageCacheDir = `internal://cache/${info.packageName}/caches/img`
     this.prepareImageCache()
@@ -175,6 +177,18 @@ export default {
     this.updateClock()
     this.clockTimer = setInterval(() => this.updateClock(), 1000)
     this.setupInterconnect()
+  },
+
+  loadFontSize() {
+    storage.get({
+      key: "fontSize",
+      success: (value) => {
+        const size = parseInt(value, 10)
+        if (size >= 24 && size <= 48) {
+          this.fontSize = size
+        }
+      }
+    })
   },
 
   prepareImageCache() {
@@ -594,6 +608,7 @@ export default {
 
   handleFontSizeChange(e) {
     this.fontSize = e.progress
+    storage.set({ key: "fontSize", value: String(this.fontSize) })
   },
 
   scrollContentToTop() {
