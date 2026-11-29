@@ -252,6 +252,9 @@ export default {
       this.showDetail = false
       this.statusText = this.$t("status.connected")
       this.addDetail(`onopen${reconnected}`)
+      // Wake the phone backend once per watch connection; the phone service
+      // expires after inactivity instead of keeping a permanent listener alive.
+      this.sendAction("backend_start")
       this.negotiateProtocol()
       this.scheduleHistoryRequest()
     }
