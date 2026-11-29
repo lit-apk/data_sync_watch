@@ -1,26 +1,35 @@
-## 快速上手
 
-### 1. 开发
+# Data Sync Watch App
+
+## Desc
+
+Vela companion app for the android app in [`../data_sync`](https://github.com/lit-apk/data_sync).
+
+i.e. this is the client (reader).
+
+## Quick Start for Vela App
+
+### 1. dev
 
 ```
 npm install
 npm run start
 ```
 
-### 2. 构建
+### 2. build
 
 ```
 npm run build
 npm run release
 ```
 
-Android APK 与 Vela RPK 必须使用相同包名和签名证书。完整配置、转换及验证
-步骤见 [`docs/signing.md`](docs/signing.md)。
+Android APK and Vela RPK must use the same package name and cert. ref [`docs/signing.md`](docs/signing.md) for introductions about cert setup, convertion and verification。
 
-### 4. 代码规范化配置
-代码规范化可以帮助开发者在git commit前进行代码校验、格式化、commit信息校验
+### 4. Tools for code format
+Tool for formating code helps developers to verify formats of code and commit message
+before `git commit`.
 
-使用前提：必须先关联git
+> You must set up git before using it.
 
 macOS or Linux
 ```
@@ -33,6 +42,7 @@ windows
 ```
 
 
-## 了解更多
+## Learn More
 
-你可以通过我们的[官方文档](https://iot.mi.com/vela/quickapp)熟悉和了解快应用。
+ref [official document](https://iot.mi.com/vela/quickapp/en/) to get familiar with and learn about vela quickapp.
+
